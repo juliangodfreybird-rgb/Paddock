@@ -1,0 +1,7 @@
+.build/
+.codex-temp/
+*.xcodeproj
+.DS_Store
+.build-*/
+Screenshot*.png
+build/
