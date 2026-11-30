@@ -5,15 +5,22 @@ It keeps each setup in its own **bottle** (a separate pretend-Windows install), 
 
 ## Install
 
-You need an Apple Silicon Mac (M1 or newer) on macOS 14 or newer, and [Homebrew](https://brew.sh). Then run:
+You need a Mac with Apple Silicon (M1 or newer) on macOS 14 or newer.
 
-```sh
-brew install --cask juliangodfreybird-rgb/paddock/paddock
-```
+1. Open **Terminal**: press ⌘ Space, type `Terminal`, and press Return.
+2. Copy this whole line, paste it into Terminal, and press Return:
 
-This installs Paddock into Applications. If Rosetta 2 isn't installed yet, it installs that too and asks for your password once. Wine, the graphics layer and Steam are downloaded by the app the first time you set up a bottle.
+   ```sh
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/juliangodfreybird-rgb/Paddock/main/install.sh)"
+   ```
 
-To update later, run `brew upgrade --cask paddock`. To uninstall, run `brew uninstall --cask paddock`. Adding `--zap` also deletes all your bottles and games.
+3. If it asks for a password, type your Mac login password and press Return. Nothing shows on screen while you type, and that's normal.
+
+The script installs everything Paddock needs (Homebrew and Rosetta 2), puts Paddock in Applications, and opens it. Wine, the graphics layer and Steam download inside the app when you click **Set up for Steam**.
+
+To **update** Paddock, run the same line again.
+
+If you already use Homebrew, you can run `brew install --cask juliangodfreybird-rgb/paddock/paddock` instead. To uninstall, run `brew uninstall --cask paddock`. Adding `--zap` also deletes all your bottles and games.
 
 ### Building from source instead
 
