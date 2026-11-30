@@ -50,5 +50,9 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 </plist>
 PLIST
 
+version="${PADDOCK_VERSION:-1.0}"
+plutil -replace CFBundleShortVersionString -string "$version" "$app/Contents/Info.plist"
+plutil -replace CFBundleVersion -string "$version" "$app/Contents/Info.plist"
+
 codesign --force --sign - --deep "$app"
 printf 'Built %s\n' "$app"

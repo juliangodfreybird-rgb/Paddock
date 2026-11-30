@@ -3,23 +3,28 @@
 Paddock runs Windows programs and Steam games on a Mac, a bit like CrossOver.
 It keeps each setup in its own **bottle** (a separate pretend-Windows install), and it can install Steam into a bottle with one click.
 
-## What you need
+## Install
 
-- A Mac with macOS 14 or newer (Apple Silicon is what it's been tested on)
-- Rosetta 2. If you don't have it, run `softwareupdate --install-rosetta --agree-to-license`
-- Xcode or the Xcode Command Line Tools (`xcode-select --install`)
-
-## Build it
+You need an Apple Silicon Mac (M1 or newer) on macOS 14 or newer, and [Homebrew](https://brew.sh). Then run:
 
 ```sh
-git clone <this repo>
+brew install --cask juliangodfreybird-rgb/paddock/paddock
+```
+
+This installs Paddock into Applications. If Rosetta 2 isn't installed yet, it installs that too and asks for your password once. Wine, the graphics layer and Steam are downloaded by the app the first time you set up a bottle.
+
+To update later, run `brew upgrade --cask paddock`. To uninstall, run `brew uninstall --cask paddock`. Adding `--zap` also deletes all your bottles and games.
+
+### Building from source instead
+
+You need Xcode or the Command Line Tools (`xcode-select --install`), then run:
+
+```sh
+git clone https://github.com/juliangodfreybird-rgb/Paddock.git
 cd Paddock
 ./scripts/make-app.sh
 open build/Paddock.app
 ```
-
-Drag `build/Paddock.app` into Applications if you want to keep it.
-The first time you open it, macOS may block it. If so, right-click it, choose **Open**, then **Open** again.
 
 ## Playing Steam games
 
@@ -62,3 +67,7 @@ Everything Paddock creates (Wine engines, bottles, downloads, logs) is in `~/Lib
 - `Sources/paddock` is the command-line tool
 - `shims/` holds the source for two small patches bundled with the app: a Steam browser-helper shim, and a Wine display-driver patch that lets DXMT show its picture. Rebuilding them is optional (see `scripts/` and `shims/winemac-dxmt/README.md`)
 - Run `swift test` to run the tests
+
+## Releasing a new version
+
+Keep the Homebrew tap (https://github.com/juliangodfreybird-rgb/homebrew-paddock) cloned next to this folder, then run `scripts/release.sh 1.1`. It builds the app, uploads it as a GitHub release, and updates the tap so that `brew upgrade` picks up the new version.
