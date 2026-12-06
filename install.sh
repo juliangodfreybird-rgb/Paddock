@@ -19,7 +19,13 @@ if [[ ! -x "$brew" ]]; then
     fi
 fi
 
-cask=juliangodfreybird-rgb/paddock/paddock
+tap=juliangodfreybird-rgb/paddock
+cask=$tap/paddock
+"$brew" tap "$tap"
+# Homebrew 7 and later won't load casks from other people's taps until they're trusted.
+if "$brew" trust --help >/dev/null 2>&1; then
+    "$brew" trust "$tap" >/dev/null
+fi
 if "$brew" list --cask paddock >/dev/null 2>&1; then
     echo "==> Updating Paddock"
     "$brew" update --quiet || true
